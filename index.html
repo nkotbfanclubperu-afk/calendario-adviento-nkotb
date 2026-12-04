@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de Adviento Blockhead | NKOTB Perú</title>
+<style>
+:root{--red:#921626;--dark:#500918;--cream:#fff3cf;--gold:#f4ba42;--green:#0e654c;--blue:#1266a0;--ink:#42242a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 40% 15%,#6f2439 0,#280914 75%);font-family:Georgia,'Times New Roman',serif;color:var(--cream);display:flex;flex-direction:column;align-items:center;padding:20px 12px 28px}
+.intro{text-align:center;max-width:650px;margin:0 auto 15px}.intro p{margin:7px 0;font:13px/1.5 system-ui,sans-serif;color:#f7dfd3}
+.ret{width:min(94vw,680px);aspect-ratio:1/1;position:relative;isolation:isolate;border:7px solid #cf302b;border-radius:20px 20px 13px 13px;box-shadow:0 0 0 3px #f9b750,0 0 0 8px #64141d,0 25px 45px #0009;background:linear-gradient(135deg,#f6db9b,#fdf0c8 40%,#eec985);padding:8% 5% 5%;overflow:hidden}
+.ret:before{content:'✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿';position:absolute;left:-10%;right:-10%;top:1.2%;text-align:center;font-size:clamp(12px,3vw,28px);letter-spacing:.2em;color:#c12b4d;text-shadow:1px 1px #efa037}
+.ret:after{content:'✿ ❀ ✿ ❀ ✿ ❀ ✿ ❀ ✿';position:absolute;bottom:.2%;left:0;right:0;text-align:center;letter-spacing:.3em;color:#128757;font-size:clamp(11px,2.3vw,19px)}
+.top{position:absolute;top:4.7%;left:5%;width:90%;height:21%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#ac192e,#6f0b22);border:3px solid var(--gold);border-radius:55% 55% 15px 15px/50% 50% 12px 12px;box-shadow:0 4px 0 #6f2f20;z-index:2}
+.top strong{font-size:clamp(15px,4.3vw,32px);font-weight:900;letter-spacing:.06em;text-shadow:1px 2px #380913}.top span{font-style:italic;font-size:clamp(10px,2.45vw,18px);line-height:1.15;color:#fff0cc}.top small{font:700 clamp(7px,1.6vw,11px) system-ui,sans-serif;letter-spacing:.19em;color:#eac46b;margin-top:4px}
+.grid{position:absolute;left:7%;right:7%;top:27%;bottom:8%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:1.25%;z-index:1}
+.door{min-width:0;min-height:0;position:relative;cursor:pointer;border:2px solid #d99e32;border-radius:4px;background:#f1e1a8;box-shadow:2px 2px 1px #852a27, inset 0 0 0 2px #fff3d3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);transition:transform .18s,box-shadow .18s}.door:nth-child(5n+1){background:#116f6b;color:#fff2d4}.door:nth-child(5n+2){background:#c02843;color:#fff3da}.door:nth-child(5n+3){background:#20599b;color:#fff2d4}.door:nth-child(5n+4){background:#edca79;color:#53192a}.door:nth-child(5n){background:#612456;color:#fff2d4}.door:hover,.door:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:2px 5px 7px #5a261eaa;outline:2px solid #f9d57e;z-index:3}.door .n{font-weight:900;font-size:clamp(13px,3.6vw,30px);text-shadow:1px 1px #0002}.door .motif{font-size:clamp(10px,2.3vw,21px);line-height:1}.door.opened{box-shadow:inset 0 0 0 3px #f2ce76, 0 0 0 2px #d3942b}.door.opened:after{content:'✓';position:absolute;top:2px;right:4px;font:800 clamp(8px,1.3vw,12px) system-ui;color:#fbd96e}
+.bottom-text{position:absolute;bottom:2.7%;left:0;right:0;text-align:center;color:#6a1f28;font-size:clamp(9px,1.9vw,15px);font-weight:800;letter-spacing:.08em}
+.notice{font:12px/1.5 system-ui,sans-serif;color:#f7dfd3;max-width:650px;text-align:center;margin-top:14px}.note{opacity:.8}
+.overlay{position:fixed;inset:0;background:#160610cc;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}
+.modal{width:min(92vw,450px);background:#fff5d9;border:7px solid #bb2740;outline:3px solid #e8a634;border-radius:20px;box-shadow:0 20px 65px #000a;text-align:center;color:#452330;padding:23px 18px 21px;position:relative}
+.modal h2{color:#a31936;font-size:25px;margin:5px 0}.modal .orn{color:#147e6b;font-size:30px}.modal p{font:15px/1.6 system-ui,sans-serif}.modal .small{font-size:13px;color:#765d4a}.close{position:absolute;right:8px;top:6px;border:0;background:transparent;color:#6d1e2b;font-size:30px;cursor:pointer;padding:2px 8px}.action{display:inline-block;margin-top:7px;padding:12px 18px;border-radius:24px;text-decoration:none;background:#116d55;color:#fff;font:700 13px system-ui,sans-serif}.action.hidden{display:none}.sparkles{position:absolute;pointer-events:none;inset:0;background-image:radial-gradient(#ffffff99 1px,transparent 1px);background-size:34px 31px;opacity:.16}
+@media(max-width:440px){body{padding:12px 8px}.ret{width:96vw;border-width:5px}.door{border-width:1px}.top{border-width:2px}.intro p{font-size:11px}.notice{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="intro"><p>🎄 Una pequeña sorpresa musical cada día</p></div>
+<main class="ret" aria-label="Calendario de Adviento Blockhead con 24 cajitas">
+<div class="sparkles"></div>
+<div class="top"><strong>NKOTB Perú 🇵🇪</strong><span>Calendario de Adviento<br>Blockhead</span><small>✦ LA NAVIDAD AL ESTILO NKOTB ✦</small></div>
+<div class="grid" id="doors"></div>
+<div class="bottom-text">♥ Música, recuerdos y esperanza ♥</div>
+</main>
+<div class="notice">Haz clic en cualquier cajita para descubrir una sorpresa. Esta es una <strong>maqueta</strong>: por ahora solo algunos días contienen ejemplos y los demás están listos para completar. <span class="note">Las cajitas abiertas quedan marcadas en este navegador.</span></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><button class="close" id="close" aria-label="Cerrar">×</button><div class="orn" id="modal-orn">🎶</div><div class="small" id="modal-day"></div><h2 id="modal-title"></h2><p id="modal-desc"></p><a class="action hidden" id="modal-link" target="_blank" rel="noopener noreferrer">🎵 Escuchar canción</a></div></div>
+<script>
+// Aquí iremos agregando canciones. Los enlaces pueden ser oficiales de YouTube, Spotify o Apple Music.
+const songs={
+  1:{title:'Merry, Merry Christmas',desc:'¡Abrimos nuestro retablo con el espíritu navideño de New Kids on the Block! Pronto añadiremos aquí una reseña y un enlace musical autorizado.',icon:'🎄'},
+  2:{title:'The Little Drummer Boy',desc:'Un villancico sobre compartir lo que tenemos y ofrecerlo con amor. En el álbum navideño de NKOTB destaca la voz de Danny Wood.',icon:'🥁'},
+  3:{title:'Better Days',desc:'No es un villancico, pero su mensaje de esperanza y gratitud encaja con estas fechas. Forma parte del álbum Still Kids (2024).',icon:'💙'},
+  4:{title:'Magic',desc:'Una canción sobre esa conexión especial con las personas que amamos. ¡Perfecta para celebrar la ilusión y los reencuentros!',icon:'✨'}
+};
+const motifs=['🦙','🌺','🎁','🎶','⭐','🪇','🌸','🧣','🥁','💝','🪅','🕯️','🐦','🎄','🌷','🪈','❤️','🦙','❄️','🎵','💐','✨','🎀','🌟'];
+const doors=document.getElementById('doors');const overlay=document.getElementById('overlay');const link=document.getElementById('modal-link');
+let seen=[];try{seen=JSON.parse(localStorage.getItem('nkotb_adviento_v1')||'[]')}catch{}
+function showDay(day,button){const song=songs[day];document.getElementById('modal-day').textContent='CAJITA '+day+' DE 24';document.getElementById('modal-title').textContent=song?song.title:'Una sorpresa por descubrir';document.getElementById('modal-desc').textContent=song?song.desc:'Esta cajita espera su canción. ¡La iremos completando juntas!';document.getElementById('modal-orn').textContent=song?song.icon:'🎁';if(song&&song.url){link.href=song.url;link.classList.remove('hidden')}else{link.removeAttribute('href');link.classList.add('hidden')};overlay.classList.add('show');document.getElementById('close').focus();button.classList.add('opened');if(!seen.includes(day)){seen.push(day);try{localStorage.setItem('nkotb_adviento_v1',JSON.stringify(seen))}catch{}}}
+for(let day=1;day<=24;day++){let b=document.createElement('button');b.type='button';b.className='door'+(seen.includes(day)?' opened':'');b.setAttribute('aria-label','Abrir cajita '+day);b.innerHTML='<span class="motif">'+motifs[day-1]+'</span><span class="n">'+day+'</span>';b.addEventListener('click',()=>showDay(day,b));doors.appendChild(b)}
+function close(){overlay.classList.remove('show')}document.getElementById('close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body></html>
